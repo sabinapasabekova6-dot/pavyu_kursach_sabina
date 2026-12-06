@@ -124,6 +124,20 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="pavyu_kursach_sabina.cpp" />
+    <ClCompile Include="Menu_Entry.cpp" />
+    <ClCompile Include="Mathematics.cpp" />
+    <ClCompile Include="Menu_8_Items.cpp" />
+    <ClCompile Include="Operation_On_Double_List.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Mathematics.h" />
+    <ClInclude Include="Menu_8_Items.h" />
+    <ClInclude Include="Menu_Entry.h" />
+    <ClInclude Include="Operation_On_Double_List.h" />
+    <ClInclude Include="Global_Variales.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
