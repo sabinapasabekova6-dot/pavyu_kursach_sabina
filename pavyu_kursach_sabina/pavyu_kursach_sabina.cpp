@@ -1,9 +1,21 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <iostream>   
 #include <windows.h>      
-#include "Total_Header.h"  
+#include "Menu_8_Items.h"  
 
 using namespace std;
+
+// нопедекемхъ цкнаюкэмшу оепелеммшу
+PointNode* head = nullptr;
+PointNode* tail = nullptr;
+int nextId = 1;
+double matrix[3][3] = { 0 };
+double invMat[3][3] = { 0 };
+double angleDeg = 0.0;
+double originX = 0.0;
+double originY = 0.0;
+
+
 
 int main() {
   

@@ -1,7 +1,5 @@
-#include "Total_Header.h"  
-#include <locale>      // Для работы с локалью (точка как разделитель)
-#include <cmath>       // Для math функций
-#include <iomanip>     // Для setw, setprecision
+
+#include "Operation_On_Double_List.h"  
 
 using namespace std;
 

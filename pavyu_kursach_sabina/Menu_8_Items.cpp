@@ -1,7 +1,5 @@
-#include "Total_Header.h"  
-#include <locale>      // Для работы с локалью (точка как разделитель)
-#include <cmath>       // Для math функций
-#include <iomanip>     // Для setw, setprecision
+#include "Menu_8_Items.h"  
+
 
 using namespace std;
 
@@ -239,7 +237,7 @@ void handleShowMath() {
     for (int i = 0; i < 3; i++) {// строки
         cout << "| ";
         for (int j = 0; j < 3; j++) {
-            cout << setw(10) << left << formatDouble(matrix.m[i][j]);
+            cout << setw(10) << left << formatDouble(matrix[i][j]);
         }
         cout << "|\n";
     }
@@ -253,10 +251,10 @@ void handleShowMath() {
     //sin cos y0
     // 0 0 1
     cout << "\n2. Формулы прямого перехода (с числовыми коэффициентами):\n";
-    cout << "   X_new = " << formatDouble(matrix.m[0][0]) << " * X + ("
-        << formatDouble(matrix.m[0][1]) << ") * Y + " << formatDouble(matrix.m[0][2]) << "\n";
-    cout << "   Y_new = " << formatDouble(matrix.m[1][0]) << " * X + "
-        << formatDouble(matrix.m[1][1]) << " * Y + " << formatDouble(matrix.m[1][2]) << "\n";
+    cout << "   X_new = " << formatDouble(matrix[0][0]) << " * X + ("
+        << formatDouble(matrix[0][1]) << ") * Y + " << formatDouble(matrix[0][2]) << "\n";
+    cout << "   Y_new = " << formatDouble(matrix[1][0]) << " * X + "
+        << formatDouble(matrix[1][1]) << " * Y + " << formatDouble(matrix[1][2]) << "\n";
 
     cout << "\n3. Проверка обратного преобразования (восстановление исходных координат):\n";
 
@@ -277,8 +275,8 @@ void handleShowMath() {
             if (curr->isTransformed) {// проверка преобразованных точек 
 
                 //матрица на вектор
-                double revX = invMat.m[0][0] * curr->tx + invMat.m[0][1] * curr->ty + invMat.m[0][2];
-                double revY = invMat.m[1][0] * curr->tx + invMat.m[1][1] * curr->ty + invMat.m[1][2];
+                double revX = invMat[0][0] * curr->tx + invMat[0][1] * curr->ty + invMat[0][2];
+                double revY = invMat[1][0] * curr->tx + invMat[1][1] * curr->ty + invMat[1][2];
 
                 // погрешности 
                 double errX = abs(curr->x - revX);
@@ -409,9 +407,11 @@ void handleSaveToFile() {
     }
 
     // Запись данных в файл
+    file << "// Параметры_преобразования угол сдвиг_по_X сдвиг_по_Y\n";
     file << "PARAMS " << angleDeg << " " << originX << " " << originY << "\n";
-
+    file << "// ID Исходные(X,Y) Целевые(TX,TY)\n";
     PointNode* curr = head;
+    // если преобразование применялось — добавляем TX и TY
     while (curr != nullptr) {
         file << curr->id << " " << curr->x << " " << curr->y;
         if (curr->isTransformed) {
@@ -469,6 +469,10 @@ void handleLoadFromFile() {
         while (getline(file, firstLine)) {
             istringstream tempIss(firstLine);// читаем из строки 
             if (tempIss >> firstToken) { // Если удалось прочитать первое слово
+                if (firstToken.rfind("//", 0) == 0) {// если два слеша в позиции 0
+                    continue; // это комментарий — читаем след строку
+                }
+
                 foundFirstLine = true;// да файл не пустой 
                 break;
             }
@@ -511,6 +515,16 @@ void handleLoadFromFile() {
         iss.imbue(locale("C")); // читаем числа с точкой
         string token;// хранит слово из строки или число 
         iss >> token;
+
+        //пропускаем пустые строки и строки-комментарии
+        if (token.empty()) {
+            continue; // пустая строка — ничего не читаем
+        }
+        if (token.rfind("//", 0) == 0) {
+            continue; // строка-комментарий — пропускаем её целиком
+        }
+
+
 
         if (token == "PARAMS") {// значит после идут угол и координаты сдвига 
             iss >> angleDeg >> originX >> originY;

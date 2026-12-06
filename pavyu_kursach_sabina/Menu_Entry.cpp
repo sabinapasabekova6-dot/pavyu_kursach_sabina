@@ -1,20 +1,6 @@
-#include "Total_Header.h"  
-#include <locale>      // Для работы с локалью (точка как разделитель)
-#include <cmath>       // Для math функций
-#include <iomanip>     // Для setw, setprecision
+#include "Menu_Entry.h"  
 
-using namespace std;
 
-// ИНИЦИАЛИЗАЦИЯ ГЛОБАЛЬНЫХ ПЕРЕМЕННЫХ
-
-PointNode* head = nullptr;      //  (нет первой точки)
-PointNode* tail = nullptr;      //  (нет последней точки)
-int nextId = 1;                 // Первая точка получит ID = 1
-TransformMatrix matrix = { 0 }; // (из исходной СК в целевую)
-TransformMatrix invMat = { 0 }; // (из целевой СК обратно в исходную)
-double angleDeg = 0.0;          // Угол поворота
-double originX = 0.0;           // Перенос по X 
-double originY = 0.0;           // Перенос по Y 
 
 // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (Ввод, вывод, форматирование)
 
