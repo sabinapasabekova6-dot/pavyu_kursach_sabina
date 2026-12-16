@@ -1,6 +1,5 @@
 #include "Menu_8_Items.h"  
 
-
 using namespace std;
 
 
@@ -24,7 +23,7 @@ void handleAddPoint() {
 
     do {
         system("cls");
-        cout << "ДОБАВЛЕНИЕ ТОЧКИ МАРШРУТА\n\n";
+        cout << "ДОБАВЛЕНИЕ ТОЧКИ МАРШРУТА\nВведите # для возвращения в меню\n\n";
         showMenu(menu, m, n);
 
         ch = _getch();
@@ -37,8 +36,9 @@ void handleAddPoint() {
 
     if (n == 3) return;
 
-    double x = inputDouble("Введите координату X: ");
-    double y = inputDouble("Введите координату Y: ");
+    double x, y;
+    if (!inputDouble("Введите координату X: ", x)) return;
+    if (!inputDouble("Введите координату Y: ", y)) return;
 
     if (n == 0) {
         addPointFirst(x, y);// в начало 
@@ -52,7 +52,8 @@ void handleAddPoint() {
             addPointFirst(x, y);
         }
         else {
-            int id = inputInt("Введите ID точки, ПОСЛЕ которой вставить новую: ");
+            int id;
+            if (!inputInt("Введите ID точки, ПОСЛЕ которой вставить новую: ", id)) return;
             addPointAfter(id, x, y);// добавляем 
         }
     }
@@ -64,6 +65,7 @@ void handleAddPoint() {
 void handleEditDeletePoint() {
     system("cls");
     cout << "ПОИСК, РЕДАКТИРОВАНИЕ И УДАЛЕНИЕ\n\n";
+  
 
     if (isEmpty()) {
         cout << "Маршрут пуст! Нечего редактировать.\n";
@@ -84,7 +86,7 @@ void handleEditDeletePoint() {
 
     do {
         system("cls");
-        cout << "ПОИСК, РЕДАКТИРОВАНИЕ И УДАЛЕНИЕ\n\n";
+        cout << "ПОИСК, РЕДАКТИРОВАНИЕ И УДАЛЕНИЕ\nВведите # для возвращения в меню\n\n";
         showMenu(menu, m, n);
         ch = _getch();
         if (ch == 224) {
@@ -96,7 +98,8 @@ void handleEditDeletePoint() {
 
     if (n == 3) return;
 
-    int id = inputInt("Введите ID точки: ");
+    int id;
+    if (!inputInt("Введите ID точки: ", id)) return;
     PointNode* p = findPointById(id);// находим точку 
 
     if (n == 0) {//найти 
@@ -117,8 +120,9 @@ void handleEditDeletePoint() {
     }
     else if (n == 1) {// изменить координаты 
         if (p != nullptr) {
-            double nx = inputDouble("Введите новый X: ");
-            double ny = inputDouble("Введите новый Y: ");
+            double nx, ny;
+            if (!inputDouble("Введите новый X: ", nx)) return;
+            if (!inputDouble("Введите новый Y: ", ny)) return;
             editPointById(id, nx, ny);// изменяем 
         }
         else {
@@ -207,7 +211,7 @@ void handleViewRoute() {
 //Задать параметры и применить преобразование
 void handleTransform() {
     system("cls");
-    cout << "ПРЕОБРАЗОВАНИЕ СИСТЕМ КООРДИНАТ\n\n";
+    cout << "ПРЕОБРАЗОВАНИЕ СИСТЕМ КООРДИНАТ\nВведите # для возвращения в меню\n\n";
 
     if (isEmpty()) {
         cout << "Маршрут пуст! Нечего преобразовывать.\n";
@@ -216,9 +220,13 @@ void handleTransform() {
     }
 
     cout << "Ввод параметров взаимного положения систем координат:\n";
-    angleDeg = inputDouble("Введите угол поворота (в градусах, против часовой стрелки): ");
-    originX = inputDouble("Введите X начала исходной СК в целевой СК: ");
-    originY = inputDouble("Введите Y начала исходной СК в целевой СК: ");
+    double a, ox, oy;
+    if (!inputDouble("Введите угол поворота (в градусах, против часовой стрелки): ", a)) return;
+    if (!inputDouble("Введите X начала исходной СК в целевой СК: ", ox)) return;
+    if (!inputDouble("Введите Y начала исходной СК в целевой СК: ", oy)) return;
+    angleDeg = a;
+    originX = ox;
+    originY = oy;;
 
     initTransformMatrix();// создали матрицу прямиго 
     initInverseMatrix();// и обратного преобразования 
@@ -317,7 +325,7 @@ void handleCalcLength() {
 // Сохранить данные в текстовый файл
 void handleSaveToFile() {
     system("cls");
-    cout << "СОХРАНЕНИЕ В ФАЙЛ\n\n";
+    cout << "СОХРАНЕНИЕ В ФАЙЛ\nВведите # для возвращения в меню\n\n";
 
     //пустой ли маршрут
     if (isEmpty()) {
@@ -330,7 +338,7 @@ void handleSaveToFile() {
 
     // Цикл повторяется до тех пор, пока не будет введено корректное имя или '#'
     while (true) {
-        cout << "Введите имя файла для сохранения (или нажмите # для возврата в меню) : ";
+        cout << "Введите имя файла для сохранения: ";
         getline(cin, filename);
 
         // Проверка на возврат в главное меню
@@ -407,6 +415,7 @@ void handleSaveToFile() {
     }
 
     // Запись данных в файл
+    file << std::setprecision(std::numeric_limits<double>::max_digits10);// что бы 17 цифр после былo !
     file << "// Параметры_преобразования угол сдвиг_по_X сдвиг_по_Y\n";
     file << "PARAMS " << angleDeg << " " << originX << " " << originY << "\n";
     file << "// ID Исходные(X,Y) Целевые(TX,TY)\n";
@@ -431,13 +440,13 @@ void handleSaveToFile() {
 // Загрузить данные из текстового файла
 void handleLoadFromFile() {
     system("cls");
-    cout << "ЗАГРУЗКА ИЗ ФАЙЛА\n\n";
+    cout << "ЗАГРУЗКА ИЗ ФАЙЛА\nВведите # для возвращения в меню\n\n";
 
     string filename;
 
     //  Цикл повторяется до тех пор, пока не будет введен корректный файл или '#'
     while (true) {
-        cout << "Введите имя файла для загрузки (или введите # для возврата в меню): ";
+        cout << "Введите имя файла для загрузки: ";
         getline(cin, filename);
 
         // Проверка на возврат в главное меню
@@ -491,10 +500,67 @@ void handleLoadFromFile() {
             continue;
         }
 
+        ifstream checkFile(filename);
+        string checkLine;
+        int badLines = 0;
+        int duplicateIds = 0;          // счётчик дубликатов
+        vector<int> seenIds;           // список увиденных ID
+
+        while (getline(checkFile, checkLine)) {
+            istringstream iss(checkLine);
+            iss.imbue(locale("C"));
+            string token;
+            iss >> token;
+
+            // пропускаем пустые строки 
+            if (token.empty() || token.rfind("//", 0) == 0) continue;
+
+            if (token == "PARAMS") {
+                double a, x, y;
+                if (!(iss >> a >> x >> y)) badLines++;
+            }
+            else {
+                try {
+                    int id = stoi(token);
+                    double x, y;
+                    if (!(iss >> x >> y)) badLines++;
+                    else {
+                        // проверка на дубликат ID
+                        for (int seen : seenIds) {
+                            if (seen == id) { duplicateIds++; break; }
+                        }
+                        seenIds.push_back(id);
+                    }
+                }
+                catch (...) {
+                    badLines++;
+                }
+            }
+        }
+        checkFile.close();
+
+        // проверка на битость 
+        if (badLines > 0) {
+            cout << "Ошибка: файл \"" << filename << "\" некорректный и не может быть загружен.\n";
+            if (!isEmpty()) {
+                cout << "Текущий маршрут сохранён.\n\n";
+            }
+            continue;
+        }
+        // проверка на дубликаты ID
+        if (duplicateIds > 0) {
+            cout << "Ошибка: файл \"" << filename << "\" содержит повторяющиеся ID. \n";
+            if (!isEmpty()) {
+                cout << "Текущий маршрут сохранён.\n\n";
+            }
+            continue;
+
+        }
         //  файл прошел все проверки
         file.close(); // Закрываем файл, чтобы позже открыть его заново для полного чтения
         break;
     }
+
 
     //  Файл гарантированно корректен. Начинаем загрузку
     // 
@@ -507,7 +573,7 @@ void handleLoadFromFile() {
 
 
     ifstream file(filename); // Открываем файл заново для чтения
-    bool paramsLoaded = false;// флак есть ли во входном файле преобразования 
+    bool paramsLoaded = false;// флаг есть ли во входном файле преобразования 
     string line;
 
     while (getline(file, line)) {// читаем построчно 

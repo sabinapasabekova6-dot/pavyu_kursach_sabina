@@ -15,6 +15,14 @@ string removeSpaces(const string& str) {
     return result;
 }
 
+// Убирает пробелы/табуляции ТОЛЬКО по краям строки.
+string trim(const string& str) {
+    size_t a = str.find_first_not_of(" \t\r\n");
+    if (a == string::npos) return "";
+    size_t b = str.find_last_not_of(" \t\r\n");
+    return str.substr(a, b - a + 1);
+}
+
 // Форматировать число double для вывода: убрать лишние нули в конце
 // Примеры: 7.9020 > "7.902", -9.2300 > "-9.23", 5.0 > "5", 0.0 > "0"
 string formatDouble(double value) {
@@ -58,13 +66,15 @@ bool isValidDouble(const string& str) {
 }
 
 // Запросить число у пользователя с проверкой корректности
-double inputDouble(const string& prompt) {
+double inputDouble(const string& prompt, double& out) {
     while (true) {
         cout << prompt;// подстказка что вводить 
         string input;
         getline(cin, input);
 
         input = removeSpaces(input);
+
+        if (input == "#") return false;
 
         // Заменяем запятую на точку для удобства пользователя
         for (char& c : input) {
@@ -97,6 +107,7 @@ double inputDouble(const string& prompt) {
             cout << "Ошибка: введите корректное число!\nДопустимые символы: цифры, точка, запятая, минус (в начале)\n";
             continue;
         }
+
         //  переводим строку в тип дабле 
         istringstream iss(input);
         iss.imbue(locale("C"));
@@ -107,18 +118,20 @@ double inputDouble(const string& prompt) {
             value = 0.0; 
         }
 
-        return value;
+        return true;
     }
 }
 
 // Запросить целое число для ид 
-int inputInt(const string& prompt) {
+int inputInt(const string& prompt, int& out) {
     while (true) {
         cout << prompt;
         string input;
         getline(cin, input);
 
-        input = removeSpaces(input);// удаляем пробелы  
+        input = trim(input);// удаляем пробелы  по краям ток
+
+        if (input == "#") return false;
 
         if (!isValidDouble(input)) {
             cout << "Ошибка: введите целое число!\n";
@@ -140,7 +153,8 @@ int inputInt(const string& prompt) {
             continue;
         }
 
-        return static_cast<int>(d);// отбрасываеим дробную часть 
+        out = static_cast<int>(d);
+        return true;
     }
 }
 

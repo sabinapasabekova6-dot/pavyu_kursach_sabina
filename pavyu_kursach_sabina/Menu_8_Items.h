@@ -3,6 +3,8 @@
 #include "Operation_On_Double_List.h"  
 #include "Menu_Entry.h" 
 #include "Mathematics.h"  
+#include <limits>
+#include <vector>
 
 using namespace std;
 //Обработчики пунктов меню 
