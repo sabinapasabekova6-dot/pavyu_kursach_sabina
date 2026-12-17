@@ -415,7 +415,7 @@ void handleSaveToFile() {
     }
 
     // Запись данных в файл
-    file << std::setprecision(std::numeric_limits<double>::max_digits10);// что бы 17 цифр после былo !
+    file << std::setprecision(std::numeric_limits<double>::max_digits10);// сохранить 17 цифр было!
     file << "// Параметры_преобразования угол сдвиг_по_X сдвиг_по_Y\n";
     file << "PARAMS " << angleDeg << " " << originX << " " << originY << "\n";
     file << "// ID Исходные(X,Y) Целевые(TX,TY)\n";
@@ -561,7 +561,10 @@ void handleLoadFromFile() {
         break;
     }
 
-
+    bool currIsEmpty = false;
+    if (isEmpty()) {
+        currIsEmpty = true;
+    }
     //  Файл гарантированно корректен. Начинаем загрузку
     // 
     // Очищаем текущий список перед загрузкой новых данных
@@ -648,6 +651,8 @@ void handleLoadFromFile() {
     if (paramsLoaded) {
         cout << "Параметры преобразования также восстановлены.\n";
     }
-
+    if (!currIsEmpty) {
+        cout << "Текущий маршрут был перезаписан, новыми данными из загруженного файла.\n";
+    }
     waitForEnter();
 }
